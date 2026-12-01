@@ -1,5 +1,6 @@
 #pragma once
 #include "MemAccess.h"
+#include "FunctionHookTrampoline.h"
 
 // Class defining a function that can be hooked and unhooked dynamically.
 template<typename TRet, typename... TArgs>
@@ -35,7 +36,7 @@ public:
 			throw new std::exception("Cannot apply hook to already hooked function!");
 		memcpy(origbytes, origaddr, 5);
 		hookaddr = hook;
-		WriteJump(origaddr, hook);
+		caller.Install(reinterpret_cast<void*>(origaddr), origbytes, reinterpret_cast<void*>(hook));
 	}
 
 	// Call the original function, bypassing the hook.
@@ -43,6 +44,12 @@ public:
 	{
 		if (hookaddr)
 		{
+			// Call a relocated copy of the original code; see FunctionHookTrampoline.h.
+			if (void* trampoline = caller.trampoline())
+			{
+				FunctionHookDetail::OriginalCaller::Scope scope(caller);
+				return reinterpret_cast<FuncType>(trampoline)(args...);
+			}
 			uint8_t hookbytes[5];
 			memcpy(hookbytes, origaddr, 5);
 			memcpy(origaddr, origbytes, 5);
@@ -70,6 +77,7 @@ private:
 	uint8_t origbytes[5];
 	const FuncType origaddr;
 	FuncType hookaddr = nullptr;
+	FunctionHookDetail::OriginalCaller caller;
 };
 
 // Class defining a function that can be hooked and unhooked dynamically.
@@ -106,7 +114,7 @@ public:
 			throw new std::exception("Cannot apply hook to already hooked function!");
 		memcpy(origbytes, origaddr, 5);
 		hookaddr = hook;
-		WriteJump(origaddr, hook);
+		caller.Install(reinterpret_cast<void*>(origaddr), origbytes, reinterpret_cast<void*>(hook));
 	}
 
 	// Call the original function, bypassing the hook.
@@ -114,6 +122,13 @@ public:
 	{
 		if (hookaddr)
 		{
+			// Call a relocated copy of the original code; see FunctionHookTrampoline.h.
+			if (void* trampoline = caller.trampoline())
+			{
+				FunctionHookDetail::OriginalCaller::Scope scope(caller);
+				reinterpret_cast<FuncType>(trampoline)(args...);
+				return;
+			}
 			uint8_t hookbytes[5];
 			memcpy(hookbytes, origaddr, 5);
 			memcpy(origaddr, origbytes, 5);
@@ -140,6 +155,7 @@ private:
 	uint8_t origbytes[5];
 	const FuncType origaddr;
 	FuncType hookaddr = nullptr;
+	FunctionHookDetail::OriginalCaller caller;
 };
 
 // Class defining a function that can be hooked and unhooked dynamically.
@@ -176,7 +192,7 @@ public:
 			throw new std::exception("Cannot apply hook to already hooked function!");
 		memcpy(origbytes, origaddr, 5);
 		hookaddr = hook;
-		WriteJump(origaddr, hook);
+		caller.Install(reinterpret_cast<void*>(origaddr), origbytes, reinterpret_cast<void*>(hook));
 	}
 
 	// Call the original function, bypassing the hook.
@@ -184,6 +200,12 @@ public:
 	{
 		if (hookaddr)
 		{
+			// Call a relocated copy of the original code; see FunctionHookTrampoline.h.
+			if (void* trampoline = caller.trampoline())
+			{
+				FunctionHookDetail::OriginalCaller::Scope scope(caller);
+				return reinterpret_cast<FuncType>(trampoline)(args...);
+			}
 			uint8_t hookbytes[5];
 			memcpy(hookbytes, origaddr, 5);
 			memcpy(origaddr, origbytes, 5);
@@ -211,6 +233,7 @@ private:
 	uint8_t origbytes[5];
 	const FuncType origaddr;
 	FuncType hookaddr = nullptr;
+	FunctionHookDetail::OriginalCaller caller;
 };
 
 // Class defining a function that can be hooked and unhooked dynamically.
@@ -247,7 +270,7 @@ public:
 			throw new std::exception("Cannot apply hook to already hooked function!");
 		memcpy(origbytes, origaddr, 5);
 		hookaddr = hook;
-		WriteJump(origaddr, hook);
+		caller.Install(reinterpret_cast<void*>(origaddr), origbytes, reinterpret_cast<void*>(hook));
 	}
 
 	// Call the original function, bypassing the hook.
@@ -255,6 +278,13 @@ public:
 	{
 		if (hookaddr)
 		{
+			// Call a relocated copy of the original code; see FunctionHookTrampoline.h.
+			if (void* trampoline = caller.trampoline())
+			{
+				FunctionHookDetail::OriginalCaller::Scope scope(caller);
+				reinterpret_cast<FuncType>(trampoline)(args...);
+				return;
+			}
 			uint8_t hookbytes[5];
 			memcpy(hookbytes, origaddr, 5);
 			memcpy(origaddr, origbytes, 5);
@@ -281,6 +311,7 @@ private:
 	uint8_t origbytes[5];
 	const FuncType origaddr;
 	FuncType hookaddr = nullptr;
+	FunctionHookDetail::OriginalCaller caller;
 };
 
 // Class defining a function that can be hooked and unhooked dynamically.
@@ -317,7 +348,7 @@ public:
 			throw new std::exception("Cannot apply hook to already hooked function!");
 		memcpy(origbytes, origaddr, 5);
 		hookaddr = hook;
-		WriteJump(origaddr, hook);
+		caller.Install(reinterpret_cast<void*>(origaddr), origbytes, reinterpret_cast<void*>(hook));
 	}
 
 	// Call the original function, bypassing the hook.
@@ -325,6 +356,12 @@ public:
 	{
 		if (hookaddr)
 		{
+			// Call a relocated copy of the original code; see FunctionHookTrampoline.h.
+			if (void* trampoline = caller.trampoline())
+			{
+				FunctionHookDetail::OriginalCaller::Scope scope(caller);
+				return reinterpret_cast<FuncType>(trampoline)(args...);
+			}
 			uint8_t hookbytes[5];
 			memcpy(hookbytes, origaddr, 5);
 			memcpy(origaddr, origbytes, 5);
@@ -352,6 +389,7 @@ private:
 	uint8_t origbytes[5];
 	const FuncType origaddr;
 	FuncType hookaddr = nullptr;
+	FunctionHookDetail::OriginalCaller caller;
 };
 
 // Class defining a function that can be hooked and unhooked dynamically.
@@ -388,7 +426,7 @@ public:
 			throw new std::exception("Cannot apply hook to already hooked function!");
 		memcpy(origbytes, origaddr, 5);
 		hookaddr = hook;
-		WriteJump(origaddr, hook);
+		caller.Install(reinterpret_cast<void*>(origaddr), origbytes, reinterpret_cast<void*>(hook));
 	}
 
 	// Call the original function, bypassing the hook.
@@ -396,6 +434,13 @@ public:
 	{
 		if (hookaddr)
 		{
+			// Call a relocated copy of the original code; see FunctionHookTrampoline.h.
+			if (void* trampoline = caller.trampoline())
+			{
+				FunctionHookDetail::OriginalCaller::Scope scope(caller);
+				reinterpret_cast<FuncType>(trampoline)(args...);
+				return;
+			}
 			uint8_t hookbytes[5];
 			memcpy(hookbytes, origaddr, 5);
 			memcpy(origaddr, origbytes, 5);
@@ -422,4 +467,5 @@ private:
 	uint8_t origbytes[5];
 	const FuncType origaddr;
 	FuncType hookaddr = nullptr;
+	FunctionHookDetail::OriginalCaller caller;
 };

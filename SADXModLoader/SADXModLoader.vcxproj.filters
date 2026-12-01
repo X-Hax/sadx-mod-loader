@@ -281,6 +281,9 @@
     <ClInclude Include="include\FunctionHook.h">
       <Filter>Header Files\include</Filter>
     </ClInclude>
+    <ClInclude Include="include\FunctionHookTrampoline.h">
+      <Filter>Header Files\include</Filter>
+    </ClInclude>
     <ClInclude Include="include\AudioFile.h">
       <Filter>Header Files\include</Filter>
     </ClInclude>
