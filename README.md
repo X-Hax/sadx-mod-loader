@@ -4,16 +4,15 @@ If you need any help, check the [SADX Modding wiki.](https://github.com/X-Hax/SA
 
 ## System Requirements
 
-> [!NOTE]
+> [!CAUTION]
 > To use SADX Mod Loader, you must have:
 > * Sonic Adventure DX PC, 2004 version (US release)
 > * Windows 7 or later
 > * [Visual C++ 2022 runtime (x86)](https://aka.ms/vs/17/release/vc_redist.x86.exe)
-
-> [!IMPORTANT]
+>
 > To manage mods and edit settings, you also need the following:
 > * [SA Mod Manager](https://github.com/X-Hax/SA-Mod-Manager)
-> * [.NET 8.0 x64 Desktop Runtime](https://aka.ms/dotnet-core-applaunch?missing_runtime=true&arch=x64&apphost_version=8.0.0&gui=true)
+> * [.NET 10.0 x64 Desktop Runtime](https://aka.ms/dotnet-core-applaunch?missing_runtime=true&arch=x64&apphost_version=10.0.0&gui=true)
 
 ## License
 
